@@ -1,0 +1,21 @@
+﻿{
+  "name": "student-score-platform",
+  "productName": "学生成绩管理系统",
+  "version": "1.0.0",
+  "private": true,
+  "description": "学生成绩管理系统：C11 核心 + Node/SQLite + React Web + Android WebView + Windows 便携版",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "start:desktop": "node desktop/launcher.mjs",
+    "build:web": "node web/build.mjs",
+    "build:android": "node android/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

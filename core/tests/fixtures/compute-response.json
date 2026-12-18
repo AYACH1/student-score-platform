@@ -1,0 +1,310 @@
+{
+  "ok": true,
+  "core": {
+    "name": "score-core",
+    "version": "1.0.0",
+    "language": "C11",
+    "command": "compute"
+  },
+  "stats": {
+    "filters": {
+      "className": "计科2301",
+      "groupName": ""
+    },
+    "thresholds": {
+      "pass": 60,
+      "excellent": 90
+    },
+    "studentCount": 4,
+    "subjectCount": 3,
+    "scoreCount": 12,
+    "expectedScoreCount": 12,
+    "completionRate": 100,
+    "overall": {
+      "averageRate": 79.83,
+      "passRate": 91.67,
+      "excellentRate": 25
+    },
+    "distribution": {
+      "labels": [
+        "不及格 (<60%)",
+        "及格 (60–69%)",
+        "中等 (70–79%)",
+        "良好 (80–89%)",
+        "优秀 (90–100%)"
+      ],
+      "counts": [
+        1,
+        2,
+        2,
+        4,
+        3
+      ],
+      "total": 12
+    },
+    "subjects": [
+      {
+        "id": 1,
+        "name": "高等数学",
+        "fullScore": 100,
+        "count": 4,
+        "average": 78.5,
+        "averageRate": 78.5,
+        "passRate": 75,
+        "excellentRate": 25,
+        "max": 92,
+        "min": 58
+      },
+      {
+        "id": 2,
+        "name": "大学英语",
+        "fullScore": 100,
+        "count": 4,
+        "average": 81.25,
+        "averageRate": 81.25,
+        "passRate": 100,
+        "excellentRate": 25,
+        "max": 91,
+        "min": 64
+      },
+      {
+        "id": 3,
+        "name": "C语言程序设计",
+        "fullScore": 100,
+        "count": 4,
+        "average": 79.75,
+        "averageRate": 79.75,
+        "passRate": 100,
+        "excellentRate": 25,
+        "max": 95,
+        "min": 61
+      }
+    ],
+    "classes": [
+      {
+        "className": "计科2301",
+        "studentCount": 4,
+        "scoreCount": 12,
+        "averageRate": 79.83,
+        "passRate": 91.67,
+        "excellentRate": 25
+      }
+    ],
+    "groups": [
+      {
+        "groupName": "1组",
+        "studentCount": 2,
+        "scoreCount": 6,
+        "averageRate": 85.33,
+        "passRate": 100,
+        "excellentRate": 33.33
+      },
+      {
+        "groupName": "2组",
+        "studentCount": 2,
+        "scoreCount": 6,
+        "averageRate": 74.33,
+        "passRate": 83.33,
+        "excellentRate": 16.67
+      }
+    ],
+    "ranking": [
+      {
+        "id": 1,
+        "studentNo": "2023001",
+        "name": "张三",
+        "gender": "男",
+        "className": "计科2301",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z",
+        "totals": {
+          "total": 275,
+          "average": 91.67,
+          "rate": 91.67,
+          "averageRate": 91.67,
+          "enteredCount": 3,
+          "missingCount": 0,
+          "subjectCount": 3
+        },
+        "rank": 1
+      },
+      {
+        "id": 4,
+        "studentNo": "2023004",
+        "name": "赵六",
+        "gender": "女",
+        "className": "计科2301",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z",
+        "totals": {
+          "total": 263,
+          "average": 87.67,
+          "rate": 87.67,
+          "averageRate": 87.67,
+          "enteredCount": 3,
+          "missingCount": 0,
+          "subjectCount": 3
+        },
+        "rank": 2
+      },
+      {
+        "id": 2,
+        "studentNo": "2023002",
+        "name": "李四",
+        "gender": "女",
+        "className": "计科2301",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z",
+        "totals": {
+          "total": 237,
+          "average": 79,
+          "rate": 79,
+          "averageRate": 79,
+          "enteredCount": 3,
+          "missingCount": 0,
+          "subjectCount": 3
+        },
+        "rank": 3
+      },
+      {
+        "id": 3,
+        "studentNo": "2023003",
+        "name": "王五",
+        "gender": "男",
+        "className": "计科2301",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z",
+        "totals": {
+          "total": 183,
+          "average": 61,
+          "rate": 61,
+          "averageRate": 61,
+          "enteredCount": 3,
+          "missingCount": 0,
+          "subjectCount": 3
+        },
+        "rank": 4
+      }
+    ]
+  },
+  "students": [
+    {
+      "id": 1,
+      "studentNo": "2023001",
+      "name": "张三",
+      "gender": "男",
+      "className": "计科2301",
+      "groupName": "1组",
+      "notes": "",
+      "createdAt": "2026-12-17T15:42:24.663Z",
+      "updatedAt": "2026-12-17T15:42:24.663Z",
+      "scores": {
+        "1": 92,
+        "2": 88,
+        "3": 95
+      },
+      "totals": {
+        "total": 275,
+        "average": 91.67,
+        "rate": 91.67,
+        "averageRate": 91.67,
+        "enteredCount": 3,
+        "missingCount": 0,
+        "subjectCount": 3
+      },
+      "rank": 1
+    },
+    {
+      "id": 4,
+      "studentNo": "2023004",
+      "name": "赵六",
+      "gender": "女",
+      "className": "计科2301",
+      "groupName": "2组",
+      "notes": "",
+      "createdAt": "2026-12-17T15:42:24.663Z",
+      "updatedAt": "2026-12-17T15:42:24.663Z",
+      "scores": {
+        "1": 88,
+        "2": 91,
+        "3": 84
+      },
+      "totals": {
+        "total": 263,
+        "average": 87.67,
+        "rate": 87.67,
+        "averageRate": 87.67,
+        "enteredCount": 3,
+        "missingCount": 0,
+        "subjectCount": 3
+      },
+      "rank": 2
+    },
+    {
+      "id": 2,
+      "studentNo": "2023002",
+      "name": "李四",
+      "gender": "女",
+      "className": "计科2301",
+      "groupName": "1组",
+      "notes": "",
+      "createdAt": "2026-12-17T15:42:24.663Z",
+      "updatedAt": "2026-12-17T15:42:24.663Z",
+      "scores": {
+        "1": 76,
+        "2": 82,
+        "3": 79
+      },
+      "totals": {
+        "total": 237,
+        "average": 79,
+        "rate": 79,
+        "averageRate": 79,
+        "enteredCount": 3,
+        "missingCount": 0,
+        "subjectCount": 3
+      },
+      "rank": 3
+    },
+    {
+      "id": 3,
+      "studentNo": "2023003",
+      "name": "王五",
+      "gender": "男",
+      "className": "计科2301",
+      "groupName": "2组",
+      "notes": "",
+      "createdAt": "2026-12-17T15:42:24.663Z",
+      "updatedAt": "2026-12-17T15:42:24.663Z",
+      "scores": {
+        "1": 58,
+        "2": 64,
+        "3": 61
+      },
+      "totals": {
+        "total": 183,
+        "average": 61,
+        "rate": 61,
+        "averageRate": 61,
+        "enteredCount": 3,
+        "missingCount": 0,
+        "subjectCount": 3
+      },
+      "rank": 4
+    }
+  ],
+  "personal": {
+    "classRank": 1,
+    "gradeRank": 2,
+    "classSize": 4,
+    "gradeSize": 12
+  }
+}

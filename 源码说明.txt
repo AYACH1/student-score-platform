@@ -1,0 +1,61 @@
+﻿源码说明（03-源码）
+============================================================
+本目录是学生成绩管理系统的纯源码与构建脚本；可直接运行的成品在 02-产品，不需要编译。
+源码不含 node_modules、.toolchain 与构建产物（体积原因），构建前请按下述准备环境。
+
+一、目录结构
+  core/                C11 核心：学生/科目/成绩 CRUD、统计/排名/CSV 解析校验、自测
+    src/*.c,*.h        C 源码（JSON/模型/CRUD/统计/CSV/工具）
+    tests/             核心协议与口径测试脚本、fixtures
+    build.bat / Makefile  gcc 构建脚本（生成 core/bin/score_core.exe）
+    README.md          C 核心编译、命令、协议与自测说明
+  server/              Node.js 24 后端（仅内置模块：node:http、node:sqlite、node:crypto）
+    server.mjs         启动入口
+    createServer.mjs   路由/认证/RBAC/静态资源/导入导出/备份
+    coreClient.mjs     调用 C 核心（临时文件 + 继承 fd 传递 JSON）
+    db.mjs / snapshot.mjs   SQLite 建表/种子/备份；SQLite→C 快照
+    stats.mjs / csv.mjs   旧 JS 口径对照（不参与路由计算，仅对照测试用）
+  web/                 React 19 + esbuild 响应式前端与下载落地页
+    src/                前端源码（页面/组件/API/样式）
+    landing/            下载落地页（静态）
+    build.mjs           构建脚本（输出 web/dist）
+  android/             Android WebView 壳（纯 Java，无 AndroidX/Gradle）
+    src/ res/ assets/   Activity、图标、下载桥等
+    build.mjs / build.cmd  离线构建脚本（aapt2/javac/d8/zipalign/apksigner）
+    keystore/           debug 签名 keystore（仅演示用）
+    README.md           安装、配置、离线构建与已知限制
+  desktop/             Windows 启动器（端口探测、健康检查、打开浏览器、局域网地址）
+  docs/core-protocol.md  C 核心与 Node 的冻结接口协议
+
+二、C 核心构建（需要 MinGW-w64 / gcc 与 make 或直接运行 bat）
+  cd core
+  build.bat                （等价：gcc -std=c11 -O2 -Wall -Wextra -static -o bin\score_core.exe src\*.c）
+  产物：core/bin/score_core.exe；运行 core\bin\score_core.exe info / selftest
+  （完整成品中的 core/bin/score_core.exe 已构建好，可直接使用。）
+
+三、Web 前端构建（需要 Node.js 24+ 与网络安装依赖）
+  cd 03-源码
+  npm install              （或 pnpm install）
+  node web/build.mjs       → 生成 web/dist
+  说明：02-产品 的 Windows 便携包已包含构建好的 web/dist，无需本步即可运行。
+
+四、从源码运行后端（需要 Node.js 24+）
+  1) 完成 C 核心构建（core/bin/score_core.exe 存在）与 Web 构建（web/dist 存在）；
+     也可以把 02-产品/学生成绩管理系统-Windows便携版.zip 解压后的 core、web/dist 复制过来。
+  2) 在 03-源码 目录执行：
+       node server/server.mjs
+     默认端口 8787，数据目录 ./data（首次启动自动建库并写入演示数据）。
+     浏览器访问 http://127.0.0.1:8787/app/。
+  3) 演示账号：teacher / teacher123；student / student123；admin / admin123（首次登录须改密）。
+  说明：Windows 便携包使用内嵌 runtime/node.exe，源码目录运行则使用系统 Node.js 24。
+
+五、Android APK 重新构建（可选）
+  需要：JDK 17、Android SDK build-tools 37.0.0、platforms/android-36（环境变量 JAVA_HOME / ANDROID_SDK_ROOT），
+  Python 3 用于打包 zip 条目。准备后在 03-源码 目录执行：
+       node android/build.mjs
+  输出：release/student-score-android.apk（debug 签名；详见 android/README.md）。
+  本包不包含 JDK/Android SDK；02-产品 已附带可直接安装的 APK，通常无需重新构建。
+
+六、说明
+  - 本目录面向“查看/修改源码与重建”；直接演示、验收、发给老师使用请优先用 02-产品 中的便携包与 APK。
+  - 更详细的设计、测试与验收资料不在本交付包内；各模块 README 与 docs/core-protocol.md 已随源码保留。

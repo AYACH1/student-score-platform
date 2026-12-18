@@ -1,0 +1,354 @@
+{
+  "snapshot": {
+    "subjects": [
+      {
+        "id": 1,
+        "name": "高等数学",
+        "fullScore": 100,
+        "sortOrder": 1,
+        "createdAt": "2026-12-17T15:42:24.660Z"
+      },
+      {
+        "id": 2,
+        "name": "大学英语",
+        "fullScore": 100,
+        "sortOrder": 2,
+        "createdAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 3,
+        "name": "C语言程序设计",
+        "fullScore": 100,
+        "sortOrder": 3,
+        "createdAt": "2026-12-17T15:42:24.663Z"
+      }
+    ],
+    "students": [
+      {
+        "id": 1,
+        "studentNo": "2023001",
+        "name": "张三",
+        "gender": "男",
+        "className": "计科2301",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 2,
+        "studentNo": "2023002",
+        "name": "李四",
+        "gender": "女",
+        "className": "计科2301",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 3,
+        "studentNo": "2023003",
+        "name": "王五",
+        "gender": "男",
+        "className": "计科2301",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 4,
+        "studentNo": "2023004",
+        "name": "赵六",
+        "gender": "女",
+        "className": "计科2301",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 5,
+        "studentNo": "2023005",
+        "name": "陈晨",
+        "gender": "男",
+        "className": "计科2302",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 6,
+        "studentNo": "2023006",
+        "name": "刘洋",
+        "gender": "女",
+        "className": "计科2302",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 7,
+        "studentNo": "2023007",
+        "name": "孙悦",
+        "gender": "女",
+        "className": "计科2302",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 8,
+        "studentNo": "2023008",
+        "name": "周杰",
+        "gender": "男",
+        "className": "计科2302",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 9,
+        "studentNo": "2023009",
+        "name": "吴敏",
+        "gender": "女",
+        "className": "软工2301",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 10,
+        "studentNo": "2023010",
+        "name": "郑强",
+        "gender": "男",
+        "className": "软工2301",
+        "groupName": "1组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 11,
+        "studentNo": "2023011",
+        "name": "冯雪",
+        "gender": "女",
+        "className": "软工2301",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      },
+      {
+        "id": 12,
+        "studentNo": "2023012",
+        "name": "何伟",
+        "gender": "男",
+        "className": "软工2301",
+        "groupName": "2组",
+        "notes": "",
+        "createdAt": "2026-12-17T15:42:24.663Z",
+        "updatedAt": "2026-12-17T15:42:24.663Z"
+      }
+    ],
+    "scores": [
+      {
+        "studentId": 1,
+        "subjectId": 1,
+        "score": 92
+      },
+      {
+        "studentId": 1,
+        "subjectId": 2,
+        "score": 88
+      },
+      {
+        "studentId": 1,
+        "subjectId": 3,
+        "score": 95
+      },
+      {
+        "studentId": 2,
+        "subjectId": 1,
+        "score": 76
+      },
+      {
+        "studentId": 2,
+        "subjectId": 2,
+        "score": 82
+      },
+      {
+        "studentId": 2,
+        "subjectId": 3,
+        "score": 79
+      },
+      {
+        "studentId": 3,
+        "subjectId": 1,
+        "score": 58
+      },
+      {
+        "studentId": 3,
+        "subjectId": 2,
+        "score": 64
+      },
+      {
+        "studentId": 3,
+        "subjectId": 3,
+        "score": 61
+      },
+      {
+        "studentId": 4,
+        "subjectId": 1,
+        "score": 88
+      },
+      {
+        "studentId": 4,
+        "subjectId": 2,
+        "score": 91
+      },
+      {
+        "studentId": 4,
+        "subjectId": 3,
+        "score": 84
+      },
+      {
+        "studentId": 5,
+        "subjectId": 1,
+        "score": 45
+      },
+      {
+        "studentId": 5,
+        "subjectId": 2,
+        "score": 52
+      },
+      {
+        "studentId": 5,
+        "subjectId": 3,
+        "score": 49
+      },
+      {
+        "studentId": 6,
+        "subjectId": 1,
+        "score": 95
+      },
+      {
+        "studentId": 6,
+        "subjectId": 2,
+        "score": 93
+      },
+      {
+        "studentId": 6,
+        "subjectId": 3,
+        "score": 98
+      },
+      {
+        "studentId": 7,
+        "subjectId": 1,
+        "score": 67
+      },
+      {
+        "studentId": 7,
+        "subjectId": 2,
+        "score": 73
+      },
+      {
+        "studentId": 7,
+        "subjectId": 3,
+        "score": 70
+      },
+      {
+        "studentId": 8,
+        "subjectId": 1,
+        "score": 81
+      },
+      {
+        "studentId": 8,
+        "subjectId": 2,
+        "score": 77
+      },
+      {
+        "studentId": 8,
+        "subjectId": 3,
+        "score": 85
+      },
+      {
+        "studentId": 9,
+        "subjectId": 1,
+        "score": 90
+      },
+      {
+        "studentId": 9,
+        "subjectId": 2,
+        "score": 86
+      },
+      {
+        "studentId": 9,
+        "subjectId": 3,
+        "score": 92
+      },
+      {
+        "studentId": 10,
+        "subjectId": 1,
+        "score": 72
+      },
+      {
+        "studentId": 10,
+        "subjectId": 2,
+        "score": 69
+      },
+      {
+        "studentId": 10,
+        "subjectId": 3,
+        "score": 75
+      },
+      {
+        "studentId": 11,
+        "subjectId": 1,
+        "score": 86
+      },
+      {
+        "studentId": 11,
+        "subjectId": 2,
+        "score": 90
+      },
+      {
+        "studentId": 11,
+        "subjectId": 3,
+        "score": 88
+      },
+      {
+        "studentId": 12,
+        "subjectId": 1,
+        "score": 63
+      },
+      {
+        "studentId": 12,
+        "subjectId": 2,
+        "score": 58
+      },
+      {
+        "studentId": 12,
+        "subjectId": 3,
+        "score": 66
+      }
+    ]
+  },
+  "filters": {
+    "className": "计科2301",
+    "groupName": "",
+    "search": ""
+  },
+  "sort": {
+    "by": "total",
+    "order": "desc",
+    "subjectId": 0
+  },
+  "focusStudentId": 1
+}

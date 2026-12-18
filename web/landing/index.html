@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1830" />
+    <title>学生成绩管理系统 · C11 核心 · Web / Windows / Android</title>
+    <meta
+      name="description"
+      content="学生成绩管理系统：C11 核心 + Node.js + SQLite，支持学生档案、成绩矩阵批量录入、统计分析、自定义科目、CSV 导入导出，Web、Windows 与 Android 多端访问同一份数据。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/landing/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/landing/favicon.png" />
+    <link rel="stylesheet" href="/landing/landing.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <!-- 顶部导航 -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="学生成绩管理系统首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">学生成绩管理系统</span>
+            <span class="brand-sub">Student Score Platform</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#features">功能亮点</a>
+          <a href="#architecture">系统架构</a>
+          <a href="#demo" class="nav-optional">演示账号</a>
+          <a href="#download">下载客户端</a>
+        </nav>
+
+        <div class="header-actions">
+          <span class="service-pill" id="service-pill" title="后端服务状态">
+            <span class="service-dot" id="service-dot"></span>
+            <span id="service-text">服务运行中</span>
+          </span>
+          <a class="btn btn-primary btn-sm header-cta" href="/app/">进入系统</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-orb hero-orb-a"></span>
+          <span class="hero-orb hero-orb-b"></span>
+          <span class="hero-grid"></span>
+        </div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              C11 核心 · Node.js + SQLite · Web / Windows / Android
+            </div>
+            <h1>
+              学生成绩管理<br />
+              <span class="grad">清晰、可靠、多端可用</span>
+            </h1>
+            <p class="hero-lead">
+              面向教师与教务的一站式成绩管理平台：学生档案、成绩矩阵批量录入、统计分析与排名、自定义科目、CSV
+              导入导出，一套系统覆盖 Web、Windows 与 Android，多端共享同一份数据。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="/app/">
+                进入系统
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="btn btn-ghost-light btn-lg" href="#download">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                查看客户端下载
+              </a>
+              <a class="hero-link" href="#demo">先看演示账号 →</a>
+            </div>
+            <ul class="hero-points">
+              <li><strong>3</strong> 种角色权限</li>
+              <li><strong>12</strong> 名示例学生</li>
+              <li><strong data-selftest-count>—</strong> 项 C 核心自测</li>
+              <li><strong>0</strong> 云端依赖 · 本地可控</li>
+            </ul>
+            <p class="hero-note">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              admin 初始密码为 admin123，首次登录会被强制修改密码；改密后即可体验全部功能。
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-topbar">
+                <span class="mock-dots"><i></i><i></i><i></i></span>
+                <span class="mock-addr">127.0.0.1:8787/app/</span>
+                <span class="mock-core-pill" data-core-pill>
+                  <span class="mock-core-dot"></span>
+                  <span data-core-pill-text>C11 核心已加载</span>
+                </span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-side">
+                  <div class="mock-brand">
+                    <span class="mock-brand-mark"></span>
+                    <span>学生成绩管理</span>
+                  </div>
+                  <div class="mock-nav is-active"><i></i>工作台</div>
+                  <div class="mock-nav"><i></i>学生管理</div>
+                  <div class="mock-nav"><i></i>成绩管理</div>
+                  <div class="mock-nav"><i></i>统计分析</div>
+                  <div class="mock-nav"><i></i>科目管理</div>
+                  <div class="mock-nav"><i></i>导入导出</div>
+                  <div class="mock-side-foot"><span class="mock-core-dot"></span> C11 核心 · 调用 <b>128</b> 次</div>
+                </div>
+                <div class="mock-main">
+                  <div class="mock-head">
+                    <div>
+                      <strong>统计分析</strong>
+                      <span>教学数据总览</span>
+                    </div>
+                    <span class="mock-avatar">管</span>
+                  </div>
+                  <div class="mock-stats">
+                    <div class="mock-stat">
+                      <span>学生总数</span>
+                      <strong>12<em>人</em></strong>
+                      <small>覆盖 3 个班级</small>
+                    </div>
+                    <div class="mock-stat">
+                      <span>平均得分率</span>
+                      <strong>77.2<em>%</em></strong>
+                      <small>按各科满分折算</small>
+                    </div>
+                    <div class="mock-stat">
+                      <span>及格率</span>
+                      <strong>86.1<em>%</em></strong>
+                      <small>得分率 ≥ 60%</small>
+                    </div>
+                  </div>
+                  <div class="mock-panel">
+                    <div class="mock-panel-title">分数段分布 <span>C 核心计算</span></div>
+                    <div class="mock-bars">
+                      <div class="mock-bar-row"><span>不及格</span><div><i class="b-red" style="width: 34%"></i></div><b>5</b></div>
+                      <div class="mock-bar-row"><span>及格</span><div><i class="b-orange" style="width: 42%"></i></div><b>6</b></div>
+                      <div class="mock-bar-row"><span>中等</span><div><i class="b-amber" style="width: 50%"></i></div><b>7</b></div>
+                      <div class="mock-bar-row"><span>良好</span><div><i class="b-blue" style="width: 66%"></i></div><b>9</b></div>
+                      <div class="mock-bar-row"><span>优秀</span><div><i class="b-green" style="width: 66%"></i></div><b>9</b></div>
+                    </div>
+                  </div>
+                  <div class="mock-panel mock-rank-panel">
+                    <div class="mock-panel-title">学生排名 <span>按总分 · 降序</span></div>
+                    <div class="mock-rank"><b class="r1">1</b><span>刘洋</span><em>286</em></div>
+                    <div class="mock-rank"><b class="r2">2</b><span>张三</span><em>275</em></div>
+                    <div class="mock-rank"><b class="r3">3</b><span>吴敏</span><em>268</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card float-core">
+              <span class="float-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              </span>
+              <span class="float-text">
+                <strong>C11 核心已加载</strong>
+                <span>score-core · 排序 / 统计 / 排名 / CSV 实际参与</span>
+              </span>
+            </div>
+            <div class="float-card float-sync">
+              <span class="float-icon float-icon-teal">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+              </span>
+              <span class="float-text">
+                <strong>多端同步</strong>
+                <span>Web / Windows / Android 共用同一份 SQLite 数据</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特性速览条 -->
+      <section class="highlights" aria-label="核心特点">
+        <div class="container highlights-inner">
+          <div class="highlight">
+            <span class="highlight-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            </span>
+            <div><strong>C11 核心实际参与</strong><span>排序、统计、排名、CSV 由 score-core 计算，调用次数与自测可查</span></div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </span>
+            <div><strong>数据本地可控</strong><span>Node.js + SQLite 单服务部署，自动备份，不上传云端</span></div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+            </span>
+            <div><strong>多端访问</strong><span>浏览器、Windows 便携包与 Android APK 共用同一后端</span></div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <div><strong>角色权限分级</strong><span>管理员 / 教师 / 学生三角色，前端菜单与后端接口双重校验</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 功能亮点 -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">功能亮点</span>
+            <h2>教学数据全流程，一处打理</h2>
+            <p>从学生档案到成绩录入、统计分析、科目配置和 CSV 导入导出，覆盖日常成绩管理的高频场景。</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-icon fit-blue">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <h3>学生档案管理</h3>
+              <p>按姓名 / 学号 / 班级 / 小组搜索，按班级、小组筛选；支持按总分、平均分、得分率、学号、姓名与单科成绩排序，新增、编辑、删除一步到位。</p>
+              <div class="feature-tags"><span>搜索筛选</span><span>多字段排序</span><span>学号唯一校验</span></div>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon fit-teal">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <h3>成绩矩阵批量录入</h3>
+              <p>学生 × 科目矩阵一次录入多科成绩，留空即清空；总分、平均分与排名随编辑实时重算，保存后立即反馈更新与清空条数。</p>
+              <div class="feature-tags"><span>批量保存</span><span>实时排名</span><span>越界校验</span></div>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon fit-violet">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v2"/><path d="M12 11v7"/><path d="M17 7v11"/></svg>
+              </span>
+              <h3>统计分析与排名</h3>
+              <p>学生数、科目数、录入完成率、平均得分率、及格率、优秀率一屏总览；科目统计表、分数段分布、班级 / 小组分组统计与总分 / 单科排名。</p>
+              <div class="feature-tags"><span>分组统计</span><span>分数段分布</span><span>单科排名</span></div>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon fit-amber">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span>
+              <h3>自定义科目</h3>
+              <p>自由新增科目并设置满分（0.01 ~ 1000），支持改名、调整满分与删除；调低满分不会低于已有最高成绩，删除时提示连带成绩数量。</p>
+              <div class="feature-tags"><span>自定义满分</span><span>安全约束</span><span>即时生效</span></div>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon fit-green">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+              </span>
+              <h3>CSV 导入与导出</h3>
+              <p>学生与成绩导入支持文件选择和粘贴文本，逐行展示错误明细；一键下载模板、学生 CSV 与按班级 / 小组筛选的成绩 CSV；无法保存文件时可复制 CSV 文本兜底。</p>
+              <div class="feature-tags"><span>错误明细</span><span>模板下载</span><span>复制兜底</span></div>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon fit-blue">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <h3>用户与权限管理</h3>
+              <p>管理员可新增教师 / 学生账号、绑定学生档案、停用 / 启用账号、重置为 10 位临时密码并强制改密；学生账号仅能查看本人成绩与排名。</p>
+              <div class="feature-tags"><span>三角色</span><span>强制改密</span><span>会话失效</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 架构 -->
+      <section class="section section-alt" id="architecture">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">系统架构</span>
+            <h2>C11 核心 + Node.js/SQLite + 多端 Web</h2>
+            <p>计算交给 C11 核心，接口与权限交给 Node.js，数据落在本机 SQLite；Web、Windows 与 Android 访问同一后端。</p>
+          </div>
+
+          <div class="arch-layout">
+            <div class="arch-diagram">
+              <div class="arch-layer">
+                <div class="arch-layer-label"><span>01</span> 客户端层</div>
+                <div class="arch-clients">
+                  <div class="arch-client">
+                    <span class="arch-client-icon">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </span>
+                    <strong>Web 应用</strong>
+                    <span>React 19 + esbuild<br />响应式，桌面 / 移动端自适应</span>
+                  </div>
+                  <div class="arch-client">
+                    <span class="arch-client-icon">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    </span>
+                    <strong>Android APK</strong>
+                    <span>WebView 壳<br />首次配置服务器局域网地址</span>
+                  </div>
+                  <div class="arch-client">
+                    <span class="arch-client-icon">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </span>
+                    <strong>Windows 便携包</strong>
+                    <span>内置运行时与启动脚本<br />解压即用，数据本地保存</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-connector" aria-hidden="true"><span>HTTP / JSON · REST API</span></div>
+
+              <div class="arch-layer arch-layer-service">
+                <div class="arch-layer-label"><span>02</span> 服务层 · Node.js</div>
+                <div class="arch-service-grid">
+                  <span><b>REST API</b> 学生 / 成绩 / 统计 / 科目 / 用户 / 导入导出</span>
+                  <span><b>会话与权限</b> Bearer 会话、角色校验、强制改密、登录限流</span>
+                  <span><b>SQLite 持久化</b> 学生、科目、成绩、用户、会话与自动备份</span>
+                  <span><b>静态资源</b> 提供 /app/ 前端与 /landing/ 落地页、/downloads/ 安装包</span>
+                </div>
+              </div>
+
+              <div class="arch-connector" aria-hidden="true"><span>JSON IPC（stdin / stdout）</span></div>
+
+              <div class="arch-layer arch-layer-core">
+                <div class="arch-layer-label"><span>03</span> 计算层 · C11 核心 <code>score-core</code></div>
+                <div class="arch-core-grid">
+                  <span>学生 / 科目 / 成绩 CRUD 计算</span>
+                  <span>多字段排序与缺成绩处理</span>
+                  <span>统计、分数段、分组与排名</span>
+                  <span>CSV 解析、校验与导出</span>
+                  <span>个人班级 / 年级排名</span>
+                  <span>内置自测（<b>selftest</b>）与调用统计</span>
+                </div>
+              </div>
+
+              <div class="arch-dataflow">
+                <span class="arch-flow-label">数据流</span>
+                <span>客户端</span><i>→</i><span>/api/*</span><i>→</i><span>Node 鉴权与编排</span><i>→</i><span>C11 核心计算</span><i>→</i><span>SQLite 落盘</span>
+              </div>
+            </div>
+
+            <aside class="arch-side">
+              <div class="arch-side-card">
+                <div class="arch-side-head">
+                  <span class="arch-side-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                  </span>
+                  <div>
+                    <strong>C11 核心实际参与运行</strong>
+                    <span>不是展示性组件：学生排序、统计、排名、导入导出均由核心计算</span>
+                  </div>
+                </div>
+                <ul class="arch-check-list">
+                  <li>界面与侧边栏显示“C11 核心已加载”、累计调用次数、最近命令与耗时</li>
+                  <li>工作台展示 <code>/api/core/selftest</code> 自测通过数（通过 / 总数）</li>
+                  <li>录入或修改成绩、打开统计分析后，核心调用次数随之增长</li>
+                  <li>核心未就绪时界面显示“C 核心信息加载中”，不阻塞登录、用户与科目管理</li>
+                </ul>
+                <div class="arch-core-live" data-core-live>
+                  <span class="live-dot"></span>
+                  <span data-core-live-text>正在读取 C 核心状态…</span>
+                </div>
+              </div>
+
+              <div class="arch-side-card">
+                <div class="arch-side-head">
+                  <span class="arch-side-icon arch-side-icon-teal">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </span>
+                  <div>
+                    <strong>可验证的安全与数据设计</strong>
+                    <span>本地数据、角色隔离、会话与备份机制</span>
+                  </div>
+                </div>
+                <ul class="arch-check-list">
+                  <li>密码使用 scrypt 加盐哈希；登录会话 30 天滑动过期</li>
+                  <li>修改密码 / 停用账号后旧会话立即失效；连续失败触发限流</li>
+                  <li>学生角色仅可访问个人成绩接口，管理接口返回 403</li>
+                  <li>启动自动备份 + 管理员手动导出 SQLite 快照</li>
+                </ul>
+              </div>
+
+              <div class="tech-chips" aria-label="技术栈">
+                <span>C11 / gcc</span><span>Node.js</span><span>SQLite</span><span>React 19</span><span>esbuild</span><span>REST / JSON</span><span>WebView</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 演示账号 -->
+      <section class="section" id="demo">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">演示账号</span>
+            <h2>三种角色，直接体验</h2>
+            <p>首次启动自动生成 12 名示例学生、3 门科目（高等数学、大学英语、C语言程序设计）与 3 个演示账号。</p>
+          </div>
+
+          <div class="demo-grid">
+            <article class="account-card account-admin">
+              <div class="account-head">
+                <span class="account-role-icon">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </span>
+                <div class="account-title">
+                  <strong>系统管理员</strong>
+                  <span>admin</span>
+                </div>
+                <span class="account-badge badge-amber">首次登录强制改密</span>
+              </div>
+              <div class="account-creds">
+                <div><span>用户名</span><code>admin</code></div>
+                <div><span>初始密码</span><code>admin123</code></div>
+                <button class="copy-btn" type="button" data-copy="admin / admin123" aria-label="复制管理员演示账号">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <p class="account-desc">拥有全部权限：学生与成绩管理、统计、科目、导入导出，以及用户管理、重置密码与数据库备份。</p>
+              <ul class="account-perms">
+                <li>用户管理 / 停用启用 / 重置密码</li>
+                <li>数据库备份与全部教学数据操作</li>
+                <li>首次登录必须修改初始密码</li>
+              </ul>
+            </article>
+
+            <article class="account-card account-teacher">
+              <div class="account-head">
+                <span class="account-role-icon">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+                <div class="account-title">
+                  <strong>教师</strong>
+                  <span>teacher</span>
+                </div>
+                <span class="account-badge badge-blue">日常教学维护</span>
+              </div>
+              <div class="account-creds">
+                <div><span>用户名</span><code>teacher</code></div>
+                <div><span>密码</span><code>teacher123</code></div>
+                <button class="copy-btn" type="button" data-copy="teacher / teacher123" aria-label="复制教师演示账号">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <p class="account-desc">负责日常教学数据维护：学生档案、成绩录入、统计分析和科目管理，可导入导出 CSV，但不能管理用户账号。</p>
+              <ul class="account-perms">
+                <li>学生 / 成绩 / 科目 / 统计全部操作</li>
+                <li>CSV 导入导出与模板下载</li>
+                <li>访问用户管理接口返回 403</li>
+              </ul>
+            </article>
+
+            <article class="account-card account-student">
+              <div class="account-head">
+                <span class="account-role-icon">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </span>
+                <div class="account-title">
+                  <strong>学生</strong>
+                  <span>student</span>
+                </div>
+                <span class="account-badge badge-teal">仅个人成绩视图</span>
+              </div>
+              <div class="account-creds">
+                <div><span>用户名</span><code>student</code></div>
+                <div><span>密码</span><code>student123</code></div>
+                <button class="copy-btn" type="button" data-copy="student / student123" aria-label="复制学生演示账号">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <p class="account-desc">仅可查看绑定到本人学生档案的成绩、总分、平均分以及班级 / 年级排名，不能访问任何管理功能。</p>
+              <ul class="account-perms">
+                <li>我的成绩：各科成绩、总分、平均分</li>
+                <li>班级排名与年级排名（同分并列）</li>
+                <li>不显示管理菜单，管理接口返回 403</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="demo-foot">
+            <div class="demo-steps">
+              <span><b>01</b> 用演示账号登录（admin 首次需改密）</span>
+              <span><b>02</b> 在学生 / 成绩 / 统计中体验核心功能</span>
+              <span><b>03</b> 在“演示指引”查看完整验收步骤与 C 核心状态</span>
+            </div>
+            <a class="btn btn-primary" href="/app/">
+              进入系统体验
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 下载 -->
+      <section class="section section-alt" id="download">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">客户端下载</span>
+            <h2>Web 直接用，Windows / Android 也齐全</h2>
+            <p>下载状态实时读取 <code>/api/downloads</code>；安装包就绪后可直接下载，未就绪时显示“构建中”。</p>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card" data-download="android">
+              <div class="download-head">
+                <span class="download-icon download-icon-teal">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </span>
+                <div class="download-title">
+                  <h3>Android 安装包（APK）</h3>
+                  <span>Android 8.0+ · WebView 壳 · 可配置局域网后端地址</span>
+                </div>
+                <span class="download-badge is-pending" data-dl-badge>检查中…</span>
+              </div>
+              <p class="download-desc">
+                首次启动填写后端服务器地址（如 <code>http://192.168.x.x:8787</code>）即可连接同一份数据；支持文件导入与 blob 下载拦截、复制 CSV 文本兜底。
+              </p>
+              <div class="download-meta" data-dl-meta>正在读取安装包状态…</div>
+              <div class="download-actions" data-dl-actions>
+                <span class="btn btn-ghost btn-sm is-disabled" aria-disabled="true">等待状态…</span>
+              </div>
+            </article>
+
+            <article class="download-card" data-download="windows">
+              <div class="download-head">
+                <span class="download-icon download-icon-blue">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </span>
+                <div class="download-title">
+                  <h3>Windows 电脑版（便携 ZIP）</h3>
+                  <span>Windows 10/11 x64 · 内置运行时与启动脚本 · 解压即用</span>
+                </div>
+                <span class="download-badge is-pending" data-dl-badge>检查中…</span>
+              </div>
+              <p class="download-desc">
+                解压后运行启动脚本，自动启动本地服务并打开浏览器；数据保存在程序目录，适合机房或办公室离线使用。
+              </p>
+              <div class="download-meta" data-dl-meta>正在读取安装包状态…</div>
+              <div class="download-actions" data-dl-actions>
+                <span class="btn btn-ghost btn-sm is-disabled" aria-disabled="true">等待状态…</span>
+              </div>
+            </article>
+
+            <article class="download-card download-card-web">
+              <div class="download-head">
+                <span class="download-icon download-icon-violet">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+                </span>
+                <div class="download-title">
+                  <h3>Web 版（无需安装）</h3>
+                  <span>浏览器直接访问 · 桌面与移动端自适应</span>
+                </div>
+                <span class="download-badge is-ready">始终可用</span>
+              </div>
+              <p class="download-desc">
+                直接在本机或局域网浏览器打开 <code>/app/</code> 即可使用全部功能；也支持作为 Android WebView 与 Windows 便携包内的页面入口。
+              </p>
+              <div class="download-meta">当前访问地址：<code data-current-origin>/app/</code></div>
+              <div class="download-actions">
+                <a class="btn btn-primary btn-sm" href="/app/">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  进入系统
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="download-note">
+            <div class="download-note-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>安装包由后端 <code>release/</code> 目录提供，构建完成后状态自动变为“可下载”；若显示“构建中”，请稍后刷新本页。</span>
+            </div>
+            <div class="download-note-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Android 设备需与电脑处于同一局域网，首次启动填写后端地址（例如 <code>http://192.168.x.x:8787</code>）；当前服务地址：<code data-current-origin>—</code></span>
+            </div>
+            <div class="download-note-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+              <span>安装包仅从本服务 <code>/downloads/...</code> 下载，不依赖外网；下载后请核对文件大小并妥善保管。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="回到顶部">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">学生成绩管理系统</span>
+              <span class="brand-sub">Student Score Platform</span>
+            </span>
+          </a>
+          <p>学生档案、成绩录入、统计分析、自定义科目与 CSV 导入导出；C11 核心参与计算，数据存储于本机 / 局域网。</p>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <div>
+            <strong>产品</strong>
+            <a href="#features">功能亮点</a>
+            <a href="#architecture">系统架构</a>
+            <a href="#demo">演示账号</a>
+            <a href="#download">客户端下载</a>
+          </div>
+          <div>
+            <strong>使用</strong>
+            <a href="/app/">进入系统</a>
+            <a href="/app/#/guide">演示指引</a>
+            <a href="/app/#/settings">设置与关于</a>
+          </div>
+          <div>
+            <strong>技术栈</strong>
+            <span>C11 / gcc</span>
+            <span>Node.js + SQLite</span>
+            <span>React 19 + esbuild</span>
+            <span>Android WebView · Windows 便携版</span>
+          </div>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year">2026</span> 学生成绩管理系统 · 本地 / 局域网部署 · 数据不上传云端</span>
+        <span class="footer-status"><span class="service-dot" data-service-dot></span> <span data-service-text>服务运行中</span></span>
+      </div>
+    </footer>
+
+    <div class="landing-toast" id="landing-toast" role="status" aria-live="polite"></div>
+    <script src="/landing/landing.js" defer></script>
+  </body>
+</html>
